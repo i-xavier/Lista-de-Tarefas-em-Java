@@ -9,7 +9,7 @@ public class Menu {
     public void mostrarMenu(ListaDeTarefas lista){
 
         System.out.println("Lista de tarefas:");
-        lista.mostrarLista();
+        //lista.mostrarLista();
         System.out.println();
         System.out.println("O que deseja fazer?");
         System.out.println("0 - Sair");
@@ -17,6 +17,7 @@ public class Menu {
         System.out.println("2 - Apagar tarefa da lista");
         System.out.println("3 - Marcar/Desmarcar Tarefa");
         System.out.println("4 - Alterar a tarefa");
+
     }
 
     public void receberInput (int input, ListaDeTarefas lista, Scanner scan){
@@ -51,7 +52,17 @@ public class Menu {
     public void adicionarTarefa(ListaDeTarefas lista, Scanner scan){
         System.out.println("Digite qual é a tarefa: ");
         String tarefa = scan.nextLine();
-        lista.adicionarTarefa(tarefa);
+
+        System.out.println("Deseja adicionar uma descrição? 1 = sim 0 = não");
+        int descricaoSimouNao = Integer.parseInt(scan.nextLine());
+        String descricao = "";
+
+        if(descricaoSimouNao == 1){
+            System.out.println("Digite a descrição: ");
+            descricao = scan.nextLine();
+        }
+
+        lista.adicionarTarefa(tarefa, descricao);
     }
 
     public void marcarTarefa(ListaDeTarefas lista, Scanner scan){
@@ -92,8 +103,24 @@ public class Menu {
             return;
         }
 
-        System.out.println("Digite a alteração a ser feita: ");
-        String tarefaAlterada = scan.nextLine();
-        lista.alterarTarefa(tarefa, tarefaAlterada);
+        System.out.println("Deseja mudar o nome(1), descrição(2) ou marcar como 'em progresso'(3)?");
+        int tipoAlteracao = Integer.parseInt(scan.nextLine());
+
+        if(tipoAlteracao == 1 || tipoAlteracao == 2){
+            System.out.println("Digite a alteração a ser feita: ");
+            String tarefaAlterada = scan.nextLine();
+
+            if(tipoAlteracao == 1){
+                lista.alterarTarefa(tarefa, tarefaAlterada);
+            } else {
+                lista.alterarDescricao(tarefa, tarefaAlterada);
+            }
+
+        } else if(tipoAlteracao == 3){
+            lista.emProgresso(tarefa);
+
+        } else{
+            System.out.println("Valor inválido.");
+        }
     }
 }
