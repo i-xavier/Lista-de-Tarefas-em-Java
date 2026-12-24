@@ -1,4 +1,5 @@
-package domain;
+package org.example.domain;
+
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -25,11 +26,12 @@ public class ListaDeTarefas {
     }
 
     public void adicionarTarefa(String novaTarefa){
+
         this.adicionarTarefa(novaTarefa, "");
     }
 
     public void adicionarTarefa(String novaTarefaNome, String novaTarefaDescricao){
-        this.listaTarefa.put(this.gerarId(), new Tarefa(novaTarefaNome, novaTarefaDescricao));
+        this.listaTarefa.put(this.gerarId(), new Tarefa(novaTarefaNome));
     }
 
     public void adicionarTarefa(Tarefa novaTarefa){
@@ -48,18 +50,6 @@ public class ListaDeTarefas {
 
     }
 
-    public void alterarDescricao(Long id, String novaTarefaDescricao){
-        Tarefa mudarTarefa = this.buscarTarefa(id);
-        mudarTarefa.setDescricao(novaTarefaDescricao);
-
-    }
-
-    public void alterarStatus(Long id, EStatusTarefa statusTarefa){
-        Tarefa mudarTarefa = this.buscarTarefa(id);
-        mudarTarefa.setStatus(statusTarefa);
-
-    }
-
     public void emProgresso(Long id){
         Tarefa mudarTarefa = this.buscarTarefa(id);
         mudarTarefa.setStatus(EStatusTarefa.EM_PROGRESSO);
@@ -67,7 +57,7 @@ public class ListaDeTarefas {
 
     public void marcarTarefa(Long id){
         Tarefa marcarTarefa = this.buscarTarefa(id);
-        marcarTarefa.marcarTarefa();
+        marcarTarefa.setStatus(EStatusTarefa.FINALIZADA);
 
     }
 
@@ -123,6 +113,10 @@ public class ListaDeTarefas {
                 System.out.println("[] " + item.getKey() + " - " + item.getValue().getTarefa());
             }
         }
+    }
+
+    public void setListaTarefa(LinkedHashMap<Long, Tarefa> listaTarefa) {
+        this.listaTarefa = listaTarefa;
     }
 
     public LinkedHashMap<Long, Tarefa> getListaTarefa() {
