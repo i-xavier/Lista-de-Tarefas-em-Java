@@ -4,16 +4,16 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class ListaDeTarefas {
-    LinkedHashMap<Long,Tarefa> listaTarefa;
+    LinkedHashMap<Long, Tarefa> listaTarefa;
 
-    public ListaDeTarefas(){
+    public ListaDeTarefas() {
         this.listaTarefa = new LinkedHashMap<>();
     }
 
-    public Long gerarId(){
+    public Long gerarId() {
         Long id;
 
-        if(this.listaTarefa == null || this.listaTarefa.isEmpty()){
+        if (this.listaTarefa == null || this.listaTarefa.isEmpty()) {
             return 1L;
         }
 
@@ -21,95 +21,109 @@ public class ListaDeTarefas {
         return ++id;
     }
 
-    public Tarefa buscarTarefa(Long id){
+    public Tarefa buscarTarefa(Long id) {
         return this.listaTarefa.getOrDefault(id, null);
     }
 
-    public void adicionarTarefa(String novaTarefa){
-
-        this.adicionarTarefa(novaTarefa, "");
+    public void adicionarTarefa(String novaTarefa) {
+        this.listaTarefa.put(this.gerarId(), new Tarefa(novaTarefa));
     }
 
-    public void adicionarTarefa(String novaTarefaNome, String novaTarefaDescricao){
-        this.listaTarefa.put(this.gerarId(), new Tarefa(novaTarefaNome));
+    public boolean apagarTarefa(Long id) {
+        return this.listaTarefa.remove(id) != null;
     }
 
-    public void adicionarTarefa(Tarefa novaTarefa){
-        this.listaTarefa.put(this.gerarId(), novaTarefa);
+    public boolean alterarTarefa(Long id, String novaTarefa) {
+        Tarefa tarefa = this.buscarTarefa(id);
+
+        if (tarefa == null) {
+            return false;
+        }
+
+        tarefa.setTarefa(novaTarefa);
+        return true;
     }
 
-    public void apagarTarefa(Long id){
-        this.listaTarefa.remove(id);
-    }
-
-
-
-    public void alterarTarefa(Long id, String novaTarefa){
+    public boolean emProgresso(Long id) {
         Tarefa mudarTarefa = this.buscarTarefa(id);
-        mudarTarefa.setTarefa(novaTarefa);
 
-    }
+        if (mudarTarefa == null) {
+            return false;
+        }
 
-    public void emProgresso(Long id){
-        Tarefa mudarTarefa = this.buscarTarefa(id);
         mudarTarefa.setStatus(EStatusTarefa.EM_PROGRESSO);
+        return true;
     }
 
-    public void marcarTarefa(Long id){
+    public boolean marcarTarefa(Long id) {
         Tarefa marcarTarefa = this.buscarTarefa(id);
-        marcarTarefa.setStatus(EStatusTarefa.FINALIZADA);
 
+        if (marcarTarefa == null) {
+            return false;
+        }
+
+        marcarTarefa.setStatus(EStatusTarefa.FINALIZADA);
+        return true;
     }
 
-    public void mostrarListaCompleta(){
-        if (this.listaTarefa == null || this.listaTarefa.isEmpty()){
+    public void mostrarListaCompleta() {
+        if (this.listaTarefa == null || this.listaTarefa.isEmpty()) {
             System.out.println("A lista de tarefas está vazia.");
             return;
         }
 
-        for(Map.Entry<Long, Tarefa> item: this.listaTarefa.entrySet()){
+        for (Map.Entry<Long, Tarefa> item : this.listaTarefa.entrySet()) {
             System.out.println(item.getKey() + " - " + item.getValue().getTarefa());
         }
 
     }
 
-    public void mostrarListaToDo(){
+    public void mostrarListaToDo() {
 
-        if (this.listaTarefa == null || this.listaTarefa.isEmpty()){
+        boolean vazia = listaTarefa.values().stream()
+                .noneMatch(t -> t.getStatus() == EStatusTarefa.NAO_FINALIZADA);
+
+        if (vazia) {
             System.out.println("A lista de tarefas está vazia.");
             return;
         }
 
-        for(Map.Entry<Long, Tarefa> item: this.listaTarefa.entrySet()){
-            if(item.getValue().getStatus() == EStatusTarefa.NAO_FINALIZADA){
+        for (Map.Entry<Long, Tarefa> item : this.listaTarefa.entrySet()) {
+            if (item.getValue().getStatus() == EStatusTarefa.NAO_FINALIZADA) {
                 System.out.println("[] " + item.getKey() + " - " + item.getValue().getTarefa());
             }
         }
     }
 
-    public void mostrarListaDone(){
+    public void mostrarListaDone() {
 
-        if (this.listaTarefa == null || this.listaTarefa.isEmpty()){
-            System.out.println("A lista de tarefas está vazia.");
+        boolean vazia = listaTarefa.values().stream()
+                .noneMatch(t -> t.getStatus() == EStatusTarefa.FINALIZADA);
+
+        if (vazia) {
+            System.out.println("Não existem tarefas marcadas como 'finalizada'.");
             return;
         }
 
-        for(Map.Entry<Long, Tarefa> item: this.listaTarefa.entrySet()){
-            if(item.getValue().getStatus() == EStatusTarefa.FINALIZADA){
+        for (Map.Entry<Long, Tarefa> item : this.listaTarefa.entrySet()) {
+            if (item.getValue().getStatus() == EStatusTarefa.FINALIZADA) {
                 System.out.println("[x] " + item.getKey() + " - " + item.getValue().getTarefa());
             }
         }
     }
 
-    public void mostrarListaProgress(){
+    public void mostrarListaProgress() {
 
-        if (this.listaTarefa == null || this.listaTarefa.isEmpty()){
-            System.out.println("A lista de tarefas está vazia.");
+        boolean vazia = listaTarefa.values().stream()
+                .noneMatch(t -> t.getStatus() == EStatusTarefa.EM_PROGRESSO);
+
+        if (vazia) {
+            System.out.println("Não existem tarefas marcadas como 'em progresso'.");
             return;
         }
 
-        for(Map.Entry<Long, Tarefa> item: this.listaTarefa.entrySet()){
-            if(item.getValue().getStatus() == EStatusTarefa.EM_PROGRESSO){
+        for (Map.Entry<Long, Tarefa> item : this.listaTarefa.entrySet()) {
+            if (item.getValue().getStatus() == EStatusTarefa.EM_PROGRESSO) {
                 System.out.println("[] " + item.getKey() + " - " + item.getValue().getTarefa());
             }
         }
@@ -123,8 +137,8 @@ public class ListaDeTarefas {
         return listaTarefa;
     }
 
-    public String toString(){
-        if(this.listaTarefa.isEmpty()){
+    public String toString() {
+        if (this.listaTarefa.isEmpty()) {
             return "Lista está vazia";
         } else {
             return "Último item: " + this.listaTarefa.lastEntry().getKey() + " " + this.listaTarefa.lastEntry().getValue();

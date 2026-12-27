@@ -5,28 +5,31 @@ import java.time.LocalDateTime;
 public class Tarefa {
     private String tarefa;
     private EStatusTarefa status;
-    private String createdAt;
-    private String updatedAt;
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
 
-    public Tarefa() {};
 
-    public Tarefa(String tarefa){
+    public Tarefa(String tarefa) {
         this.tarefa = tarefa;
         this.status = EStatusTarefa.NAO_FINALIZADA;
-        this.createdAt = LocalDateTime.now().toString();
+        this.createdAt = LocalDateTime.now();
         this.updatedAt = this.createdAt;
     }
 
+    public Tarefa() {
+    }
 
-    public String getTarefa(){return this.tarefa;}
 
-    public void setTarefa(String tarefa){
+    public String getTarefa() {
+        return this.tarefa;
+    }
 
+    public void setTarefa(String tarefa) {
         this.tarefa = tarefa;
         this.atualizadoEm();
     }
 
-    public EStatusTarefa getStatus(){
+    public EStatusTarefa getStatus() {
         return this.status;
     }
 
@@ -36,7 +39,22 @@ public class Tarefa {
     }
 
     public void atualizadoEm() {
-        this.updatedAt = LocalDateTime.now().toString();
+        this.updatedAt = LocalDateTime.now();
     }
 
+    public LocalDateTime getCreatedAt() {
+        return this.createdAt;
+    }
+
+    public LocalDateTime getUpdatedAt() {
+        return this.updatedAt;
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public void setUpdatedAt(LocalDateTime updatedAt) {
+        this.updatedAt = updatedAt;
+    }
 }

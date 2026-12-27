@@ -3,6 +3,7 @@ package org.example.repository;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import org.example.domain.ListaDeTarefas;
 import org.example.domain.Tarefa;
 
@@ -15,8 +16,10 @@ import java.util.LinkedHashMap;
 public class TarefaRepository {
     private final ObjectMapper conversor;
 
-    public TarefaRepository(){
+    public TarefaRepository() {
+
         this.conversor = new ObjectMapper();
+        conversor.registerModule(new JavaTimeModule());
     }
 
     public void salvar(ListaDeTarefas lista) throws IOException {
@@ -30,7 +33,7 @@ public class TarefaRepository {
         );
     }
 
-    public ListaDeTarefas carregar() throws IOException{
+    public ListaDeTarefas carregar() throws IOException {
         Path arquivoOrigem = this.destinoArquivo();
 
         ListaDeTarefas lista = new ListaDeTarefas();
@@ -38,7 +41,8 @@ public class TarefaRepository {
         if (Files.exists(arquivoOrigem)) {
             lista.setListaTarefa(conversor.readValue(
                     arquivoOrigem.toFile(),
-                    new TypeReference<LinkedHashMap<Long, Tarefa>>() {}
+                    new TypeReference<LinkedHashMap<Long, Tarefa>>() {
+                    }
             ));
         }
 
